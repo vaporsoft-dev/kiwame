@@ -1,0 +1,50 @@
+{
+  "name": "kiwame",
+  "displayName": "Kiwame",
+  "publisher": "vaporsoft",
+  "version": "0.0.0-alpha",
+  "private": true,
+  "description": "A seal for your commits, and badges for TODO and FIX.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vaporsoft-dev/kiwame.git",
+    "directory": "packages/vscode"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionDependencies": [
+    "vscode.git"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Git is off in a folder that you don't trust, so only the badges work there."
+    },
+    "virtualWorkspaces": false
+  },
+  "files": [
+    "dist/extension.js",
+    "dist/checker.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "devDependencies": {
+    "@types/mocha": "10.0.10",
+    "@types/vscode": "1.100.0",
+    "@vaporsoft-dev/kiwame-checker": "0.0.0-alpha",
+    "@vscode/test-electron": "4.0.0",
+    "@vscode/vsce": "4.1.1",
+    "mocha": "12.0.3",
+    "vscode-languageclient": "12.0.0"
+  }
+}

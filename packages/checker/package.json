@@ -1,0 +1,15 @@
+{
+  "name": "@vaporsoft-dev/kiwame-checker",
+  "version": "0.0.0-alpha",
+  "private": true,
+  "description": "Finds what is left behind in code and decides whether a commit is sealed. Knows no editor.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./protocol": "./src/protocol.ts"
+  },
+  "devDependencies": {
+    "vscode-languageserver": "11.0.2",
+    "vscode-languageserver-textdocument": "1.0.16"
+  }
+}

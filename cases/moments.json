@@ -1,0 +1,237 @@
+{
+  "note": "Each case is \"base\" with \"given\" laid over it.",
+  "base": {
+    "repo": true,
+    "conflicts": 0,
+    "dirty": false,
+    "head": "a41c9e2",
+    "lastSealed": null,
+    "gitHubRemote": true,
+    "pushed": true,
+    "auth": "signedIn",
+    "network": "online",
+    "headWasSealed": false,
+    "access": "ok",
+    "checks": "passed",
+    "graceOver": true,
+    "holding": {
+      "workingTree": 0,
+      "head": 0
+    }
+  },
+  "cases": [
+    {
+      "what": "sealed",
+      "given": {},
+      "moment": "sealed",
+      "mark": "検"
+    },
+    {
+      "what": "no repo",
+      "given": {
+        "repo": false
+      },
+      "moment": "noRepo",
+      "mark": "無"
+    },
+    {
+      "what": "a conflict wins over changes",
+      "given": {
+        "conflicts": 1,
+        "dirty": true
+      },
+      "moment": "conflict",
+      "mark": "未"
+    },
+    {
+      "what": "a leftover, never sealed",
+      "given": {
+        "dirty": true,
+        "holding": {
+          "workingTree": 1,
+          "head": 0
+        }
+      },
+      "moment": "leftovers",
+      "mark": "未"
+    },
+    {
+      "what": "clean changes, never sealed",
+      "given": {
+        "dirty": true
+      },
+      "moment": "clean",
+      "mark": "未"
+    },
+    {
+      "what": "changes after a seal",
+      "given": {
+        "dirty": true,
+        "lastSealed": "3e19b70"
+      },
+      "moment": "changed",
+      "mark": "改"
+    },
+    {
+      "what": "a leftover after a seal",
+      "given": {
+        "dirty": true,
+        "lastSealed": "3e19b70",
+        "holding": {
+          "workingTree": 2,
+          "head": 0
+        }
+      },
+      "moment": "changed",
+      "mark": "改"
+    },
+    {
+      "what": "no commit yet",
+      "given": {
+        "head": null
+      },
+      "moment": "noCommit",
+      "mark": "未"
+    },
+    {
+      "what": "not on GitHub",
+      "given": {
+        "gitHubRemote": false
+      },
+      "moment": "notOnGitHub",
+      "mark": "無"
+    },
+    {
+      "what": "not pushed, never sealed",
+      "given": {
+        "pushed": false
+      },
+      "moment": "notPushed",
+      "mark": "未"
+    },
+    {
+      "what": "not pushed after a seal",
+      "given": {
+        "pushed": false,
+        "lastSealed": "3e19b70"
+      },
+      "moment": "notPushed",
+      "mark": "改"
+    },
+    {
+      "what": "signed out",
+      "given": {
+        "auth": "signedOut",
+        "lastSealed": "3e19b70"
+      },
+      "moment": "signedOut",
+      "mark": "未"
+    },
+    {
+      "what": "signing in",
+      "given": {
+        "auth": "signingIn"
+      },
+      "moment": "signingIn",
+      "mark": "未"
+    },
+    {
+      "what": "offline, never sealed",
+      "given": {
+        "network": "offline"
+      },
+      "moment": "offline",
+      "mark": "未"
+    },
+    {
+      "what": "offline after a seal",
+      "given": {
+        "network": "offline",
+        "lastSealed": "3e19b70"
+      },
+      "moment": "offline",
+      "mark": "改"
+    },
+    {
+      "what": "offline on a sealed commit",
+      "given": {
+        "network": "offline",
+        "headWasSealed": true,
+        "lastSealed": "a41c9e2"
+      },
+      "moment": "sealed",
+      "mark": "検"
+    },
+    {
+      "what": "a private repo without the app",
+      "given": {
+        "access": "missing"
+      },
+      "moment": "noAccess",
+      "mark": "未"
+    },
+    {
+      "what": "asking GitHub",
+      "given": {
+        "checks": "unknown"
+      },
+      "moment": "loading",
+      "mark": "未"
+    },
+    {
+      "what": "the checks have not started",
+      "given": {
+        "checks": "none",
+        "graceOver": false,
+        "lastSealed": "3e19b70"
+      },
+      "moment": "starting",
+      "mark": "改"
+    },
+    {
+      "what": "no checks at all",
+      "given": {
+        "checks": "none"
+      },
+      "moment": "noChecks",
+      "mark": "無"
+    },
+    {
+      "what": "failed after a seal",
+      "given": {
+        "checks": "failed",
+        "lastSealed": "3e19b70"
+      },
+      "moment": "failed",
+      "mark": "未"
+    },
+    {
+      "what": "running, never sealed",
+      "given": {
+        "checks": "running"
+      },
+      "moment": "running",
+      "mark": "未"
+    },
+    {
+      "what": "running after a seal",
+      "given": {
+        "checks": "running",
+        "lastSealed": "3e19b70"
+      },
+      "moment": "running",
+      "mark": "改"
+    },
+    {
+      "what": "passed with a leftover inside",
+      "given": {
+        "holding": {
+          "workingTree": 0,
+          "head": 1
+        }
+      },
+      "moment": "heldBack",
+      "mark": "未"
+    }
+  ]
+}

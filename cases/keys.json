@@ -1,0 +1,165 @@
+{
+  "note": "Join the pieces of \"line\" before use. Every value is made up. They stay in pieces so that GitHub does not take them for real secrets.",
+  "cases": [
+    {
+      "what": "a GitHub token",
+      "line": [
+        "const t = \"ghp",
+        "_aB3dE5fG7hJ9kL1mN3pQ5rS7tU9vW1xY3zA5\";"
+      ],
+      "key": true
+    },
+    {
+      "what": "a GitHub token with dots",
+      "line": [
+        "x: ghs",
+        "_aB3dE5fG7hJ9kL1mN3pQ5rS7tU9vW1xY3zA5.aB3dE5fG7hJ9kL1mN3pQ5rS7tU9vW1xY3zA5"
+      ],
+      "key": true
+    },
+    {
+      "what": "a fine-grained GitHub token",
+      "line": [
+        "\"github",
+        "_pat_aB3dE5fG7hJ9kL1mN3pQ5rS7tU9vW1xY3zA5aB3dE5fG7hJ9kL1mN3pQ5rS7tU9vW1xY3zA5\""
+      ],
+      "key": true
+    },
+    {
+      "what": "an AWS key id",
+      "line": [
+        "id = \"AKI",
+        "AQ3EGRKZ7TUVW2XYA\""
+      ],
+      "key": true
+    },
+    {
+      "what": "a live Stripe key",
+      "line": [
+        "sk",
+        "_live_aB3dE5fG7hJ9kL1mN3pQ5rS7tU9vW1xY3zA5"
+      ],
+      "key": true
+    },
+    {
+      "what": "a Slack token",
+      "line": [
+        "xox",
+        "b-1234567890-aB3dE5fG7hJ9kL1mN3pQ5rS7tU9vW1xY3zA5"
+      ],
+      "key": true
+    },
+    {
+      "what": "an npm token",
+      "line": [
+        "//registry.npmjs.org/:_authToken=npm",
+        "_aB3dE5fG7hJ9kL1mN3pQ5rS7tU9vW1xY3zA5"
+      ],
+      "key": true
+    },
+    {
+      "what": "a private key block",
+      "line": [
+        "-----BEGIN RSA PRIV",
+        "ATE KEY-----"
+      ],
+      "key": true
+    },
+    {
+      "what": "the mockup’s key",
+      "line": [
+        "const PROBE_KEY = \"probe-live-",
+        "4f9a27c1e8d0\";"
+      ],
+      "key": true
+    },
+    {
+      "what": "a password in YAML",
+      "line": [
+        "password: q7Rm2xVb9",
+        "Kt4Lw8ZpD3s"
+      ],
+      "key": true
+    },
+    {
+      "what": "a key in C#",
+      "line": [
+        "private const string ApiSecret = \"q7Rm2xVb9",
+        "Kt4Lw8ZpD3s\";"
+      ],
+      "key": true
+    },
+    {
+      "what": "read from the environment",
+      "line": [
+        "const KEY = process.env.",
+        "PROBE_KEY ?? \"\";"
+      ],
+      "key": false
+    },
+    {
+      "what": "a name for a cache",
+      "line": [
+        "const cacheKey = \"user-profile-",
+        "cache-v2-entries\";"
+      ],
+      "key": false
+    },
+    {
+      "what": "a placeholder",
+      "line": [
+        "apiKey: \"your-api-key-",
+        "goes-here-1234\""
+      ],
+      "key": false
+    },
+    {
+      "what": "a template",
+      "line": [
+        "token: \"${TOKEN",
+        "_FROM_VAULT_12345}\""
+      ],
+      "key": false
+    },
+    {
+      "what": "an address",
+      "line": [
+        "tokenUrl = \"https://login.x.test/",
+        "oauth2/v2.0/token\""
+      ],
+      "key": false
+    },
+    {
+      "what": "a public key",
+      "line": [
+        "publicKey = \"q7Rm2xVb9",
+        "Kt4Lw8ZpD3s\""
+      ],
+      "key": false
+    },
+    {
+      "what": "a call",
+      "line": [
+        "const token = readTokenFrom",
+        "(settings1234.file5678)"
+      ],
+      "key": false
+    },
+    {
+      "what": "a test key",
+      "line": [
+        "sk",
+        "_test_aB3dE5fG7hJ9kL1mN3pQ5rS7tU9vW1xY3zA5"
+      ],
+      "key": false
+    },
+    {
+      "what": "short",
+      "line": [
+        "password = \"hun",
+        "ter2\""
+      ],
+      "key": false
+    }
+  ]
+}

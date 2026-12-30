@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run pack
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: extension
+          path: kiwame.vsix
+
+  # The unit tests, then the extension in a real VS Code: the oldest one that it supports and the newest.
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        vscode: [1.100.0, stable]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      # Linux has no screen here, so it gets one of its own, and ImageMagick to take pictures of it.
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -yqq xvfb imagemagick
+      - if: runner.os == 'Linux'
+        run: xvfb-run -a -s "-screen 0 1440x900x24" npm run test:vscode
+        env:
+          VSCODE_VERSION: ${{ matrix.vscode }}
+      - if: runner.os == 'Windows'
+        run: npm run test:vscode
+        env:
+          VSCODE_VERSION: ${{ matrix.vscode }}
+      - if: always() && runner.os == 'Linux'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pictures-${{ matrix.vscode }}
+          path: shots/
+          if-no-files-found: ignore
+
+  # The one check that main requires. It passes only when every job above has passed.
+  ci:
+    needs: [check, test]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: '[ "$RESULTS" = "success success" ]'
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}

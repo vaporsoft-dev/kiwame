@@ -1,0 +1,336 @@
+{
+  "note": "Join the pieces of \"before\" and of \"after\" before use. Each text holds one leftover, and the settings are the defaults. \"after\": null means that Delete is not offered.",
+  "cases": [
+    {
+      "what": "a line of its own",
+      "kind": "todo",
+      "language": "csharp",
+      "before": [
+        "a();\n    // TODO: read it\nb();"
+      ],
+      "after": [
+        "a();\nb();"
+      ]
+    },
+    {
+      "what": "the last line of the file",
+      "kind": "todo",
+      "language": "typescript",
+      "before": [
+        "a();\n// TODO: later"
+      ],
+      "after": [
+        "a();"
+      ]
+    },
+    {
+      "what": "after code, only the comment goes",
+      "kind": "todo",
+      "language": "typescript",
+      "before": [
+        "a(); // TODO: later\nb();"
+      ],
+      "after": [
+        "a();\nb();"
+      ]
+    },
+    {
+      "what": "the next line of a comment stays",
+      "kind": "todo",
+      "language": "typescript",
+      "before": [
+        "// TODO: later\n// because of x\na();"
+      ],
+      "after": [
+        "// because of x\na();"
+      ]
+    },
+    {
+      "what": "words before it stay",
+      "kind": "todo",
+      "language": "typescript",
+      "before": [
+        "// Reads the file. TODO: cache it\na();"
+      ],
+      "after": [
+        "// Reads the file.\na();"
+      ]
+    },
+    {
+      "what": "a block with nothing else",
+      "kind": "todo",
+      "language": "java",
+      "before": [
+        "a();\n/* TODO: later */\nb();"
+      ],
+      "after": [
+        "a();\nb();"
+      ]
+    },
+    {
+      "what": "a block between code",
+      "kind": "todo",
+      "language": "c",
+      "before": [
+        "int a /* TODO: rename */ = 1;"
+      ],
+      "after": [
+        "int a = 1;"
+      ]
+    },
+    {
+      "what": "the middle of a block",
+      "kind": "todo",
+      "language": "java",
+      "before": [
+        "/*\n * Reads it.\n * TODO: cache it\n * Fast.\n */"
+      ],
+      "after": [
+        "/*\n * Reads it.\n * Fast.\n */"
+      ]
+    },
+    {
+      "what": "the only line in a block",
+      "kind": "todo",
+      "language": "java",
+      "before": [
+        "/**\n * TODO: describe\n */\nclass A {}"
+      ],
+      "after": [
+        "class A {}"
+      ]
+    },
+    {
+      "what": "the first line of a block",
+      "kind": "todo",
+      "language": "java",
+      "before": [
+        "/* TODO: cache it\n   Reads it. */\na();"
+      ],
+      "after": [
+        "/*\n   Reads it. */\na();"
+      ]
+    },
+    {
+      "what": "the last line of a block",
+      "kind": "todo",
+      "language": "java",
+      "before": [
+        "/* Reads it.\n   TODO: cache it */\na();"
+      ],
+      "after": [
+        "/* Reads it.\n */\na();"
+      ]
+    },
+    {
+      "what": "a comment in JSX takes its braces along",
+      "kind": "todo",
+      "language": "typescriptreact",
+      "before": [
+        "<p>\n  {/* TODO: text */}\n</p>"
+      ],
+      "after": [
+        "<p>\n</p>"
+      ]
+    },
+    {
+      "what": "HTML",
+      "kind": "todo",
+      "language": "html",
+      "before": [
+        "<p>a</p>\n<!-- TODO: b -->\n<p>c</p>"
+      ],
+      "after": [
+        "<p>a</p>\n<p>c</p>"
+      ]
+    },
+    {
+      "what": "Python",
+      "kind": "todo",
+      "language": "python",
+      "before": [
+        "a()  # FIX: b\nc()"
+      ],
+      "after": [
+        "a()\nc()"
+      ]
+    },
+    {
+      "what": "Windows line ends",
+      "kind": "todo",
+      "language": "csharp",
+      "before": [
+        "a();\r\n// TODO: b\r\nc();\r\n"
+      ],
+      "after": [
+        "a();\r\nc();\r\n"
+      ]
+    },
+    {
+      "what": "a statement of its own",
+      "kind": "key",
+      "language": "typescript",
+      "before": [
+        "a();\nconst API_KEY = \"q7Rm2xVb9",
+        "Kt4Lw8ZpD3s\";\nb();"
+      ],
+      "after": [
+        "a();\nb();"
+      ]
+    },
+    {
+      "what": "with a type and a comment",
+      "kind": "key",
+      "language": "typescript",
+      "before": [
+        "  private static readonly KEY: string = \"q7Rm2xVb9",
+        "Kt4Lw8ZpD3s\"; // for tests\n  b();"
+      ],
+      "after": [
+        "  b();"
+      ]
+    },
+    {
+      "what": "C#",
+      "kind": "key",
+      "language": "csharp",
+      "before": [
+        "a();\n    private const string ApiSecret = \"q7Rm2xVb9",
+        "Kt4Lw8ZpD3s\";\nb();"
+      ],
+      "after": [
+        "a();\nb();"
+      ]
+    },
+    {
+      "what": "YAML",
+      "kind": "key",
+      "language": "yaml",
+      "before": [
+        "user: a\npassword: q7Rm2xVb9",
+        "Kt4Lw8ZpD3s\nhost: b"
+      ],
+      "after": [
+        "user: a\nhost: b"
+      ]
+    },
+    {
+      "what": "a shell file",
+      "kind": "key",
+      "language": "shellscript",
+      "before": [
+        "export API_TOKEN=q7Rm2xVb9",
+        "Kt4Lw8ZpD3s\nrun"
+      ],
+      "after": [
+        "run"
+      ]
+    },
+    {
+      "what": "one line of an object",
+      "kind": "key",
+      "language": "typescript",
+      "before": [
+        "const o = {\n  user: \"a\",\n  token: \"q7Rm2xVb9",
+        "Kt4Lw8ZpD3s\",\n};"
+      ],
+      "after": [
+        "const o = {\n  user: \"a\",\n};"
+      ]
+    },
+    {
+      "what": "the last entry in JSON takes the comma before it along",
+      "kind": "key",
+      "language": "json",
+      "before": [
+        "{\n  \"user\": \"a\",\n  \"token\": \"q7Rm2xVb9",
+        "Kt4Lw8ZpD3s\"\n}"
+      ],
+      "after": [
+        "{\n  \"user\": \"a\"\n}"
+      ]
+    },
+    {
+      "what": "inside a call, only the value goes",
+      "kind": "key",
+      "language": "typescript",
+      "before": [
+        "connect({ user: \"a\", token: \"q7Rm2xVb9",
+        "Kt4Lw8ZpD3s\" });"
+      ],
+      "after": [
+        "connect({ user: \"a\", token: \"\" });"
+      ]
+    },
+    {
+      "what": "as an argument",
+      "kind": "key",
+      "language": "python",
+      "before": [
+        "client = Client(token=\"q7Rm2xVb9",
+        "Kt4Lw8ZpD3s\")"
+      ],
+      "after": [
+        "client = Client(token=\"\")"
+      ]
+    },
+    {
+      "what": "two statements on one line",
+      "kind": "key",
+      "language": "typescript",
+      "before": [
+        "a(); const API_KEY = \"q7Rm2xVb9",
+        "Kt4Lw8ZpD3s\"; b();"
+      ],
+      "after": [
+        "a(); const API_KEY = \"\"; b();"
+      ]
+    },
+    {
+      "what": "a key file",
+      "kind": "key",
+      "language": "plaintext",
+      "before": [
+        "-----BEGI",
+        "N PRIVATE KEY-----\nMIIEabc123\n-----END PRIVATE KEY-----\n"
+      ],
+      "after": [
+        ""
+      ]
+    },
+    {
+      "what": "a key block in a text of its own",
+      "kind": "key",
+      "language": "typescript",
+      "before": [
+        "a();\nconst KEY = `-----BEGI",
+        "N PRIVATE KEY-----\nMIIEabc123\n-----END PRIVATE KEY-----`;\nb();"
+      ],
+      "after": [
+        "a();\nb();"
+      ]
+    },
+    {
+      "what": "a key block inside a call",
+      "kind": "key",
+      "language": "typescript",
+      "before": [
+        "sign(`-----BEGI",
+        "N PRIVATE KEY-----\nMIIEabc123\n-----END PRIVATE KEY-----`, data);"
+      ],
+      "after": [
+        "sign(``, data);"
+      ]
+    },
+    {
+      "what": "a key block without an end can only be viewed",
+      "kind": "key",
+      "language": "typescript",
+      "before": [
+        "const KEY = \"-----BEGI",
+        "N PRIVATE KEY-----\\n\" + rest;"
+      ],
+      "after": null
+    }
+  ]
+}

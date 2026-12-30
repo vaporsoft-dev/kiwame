@@ -1,0 +1,471 @@
+{
+  "note": "\"given\" is a shortened answer of GitHub. \"app\" stands for app.slug. \"outcome\" is what goes into decide() as \"checks\".",
+  "cases": [
+    {
+      "what": "all passed",
+      "given": {
+        "runs": [
+          {
+            "id": 1,
+            "name": "build",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 2,
+            "name": "test",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "outcome": "passed",
+      "passed": 2,
+      "counted": 2
+    },
+    {
+      "what": "one still runs",
+      "given": {
+        "runs": [
+          {
+            "id": 1,
+            "name": "build",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 2,
+            "name": "test",
+            "app": "github-actions",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
+      },
+      "outcome": "running",
+      "passed": 1,
+      "counted": 2
+    },
+    {
+      "what": "one waits",
+      "given": {
+        "runs": [
+          {
+            "id": 1,
+            "name": "build",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 2,
+            "name": "test",
+            "app": "github-actions",
+            "status": "queued",
+            "conclusion": null
+          }
+        ]
+      },
+      "outcome": "running",
+      "passed": 1,
+      "counted": 2
+    },
+    {
+      "what": "a failure wins over one that runs",
+      "given": {
+        "runs": [
+          {
+            "id": 1,
+            "name": "build",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "id": 2,
+            "name": "test",
+            "app": "github-actions",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
+      },
+      "outcome": "failed",
+      "passed": 0,
+      "counted": 2
+    },
+    {
+      "what": "timed_out is a failure",
+      "given": {
+        "runs": [
+          {
+            "id": 1,
+            "name": "build",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 2,
+            "name": "test",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "timed_out"
+          }
+        ]
+      },
+      "outcome": "failed",
+      "passed": 1,
+      "counted": 2
+    },
+    {
+      "what": "cancelled is a failure",
+      "given": {
+        "runs": [
+          {
+            "id": 1,
+            "name": "build",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 2,
+            "name": "test",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "cancelled"
+          }
+        ]
+      },
+      "outcome": "failed",
+      "passed": 1,
+      "counted": 2
+    },
+    {
+      "what": "action_required is a failure",
+      "given": {
+        "runs": [
+          {
+            "id": 1,
+            "name": "build",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 2,
+            "name": "test",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "action_required"
+          }
+        ]
+      },
+      "outcome": "failed",
+      "passed": 1,
+      "counted": 2
+    },
+    {
+      "what": "stale is a failure",
+      "given": {
+        "runs": [
+          {
+            "id": 1,
+            "name": "build",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 2,
+            "name": "test",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "stale"
+          }
+        ]
+      },
+      "outcome": "failed",
+      "passed": 1,
+      "counted": 2
+    },
+    {
+      "what": "startup_failure is a failure",
+      "given": {
+        "runs": [
+          {
+            "id": 1,
+            "name": "build",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 2,
+            "name": "test",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "startup_failure"
+          }
+        ]
+      },
+      "outcome": "failed",
+      "passed": 1,
+      "counted": 2
+    },
+    {
+      "what": "something_new is a failure",
+      "given": {
+        "runs": [
+          {
+            "id": 1,
+            "name": "build",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 2,
+            "name": "test",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "something_new"
+          }
+        ]
+      },
+      "outcome": "failed",
+      "passed": 1,
+      "counted": 2
+    },
+    {
+      "what": "skipped and neutral count as passed",
+      "given": {
+        "runs": [
+          {
+            "id": 1,
+            "name": "build",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 2,
+            "name": "docs",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": 3,
+            "name": "lint",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "neutral"
+          }
+        ]
+      },
+      "outcome": "passed",
+      "passed": 3,
+      "counted": 3
+    },
+    {
+      "what": "only skipped ones mean no checks",
+      "given": {
+        "runs": [
+          {
+            "id": 1,
+            "name": "docs",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "skipped"
+          }
+        ]
+      },
+      "outcome": "none",
+      "passed": 1,
+      "counted": 1
+    },
+    {
+      "what": "nothing at all",
+      "given": {
+        "runs": [],
+        "statuses": {
+          "total_count": 0,
+          "state": "pending",
+          "statuses": []
+        }
+      },
+      "outcome": "none",
+      "passed": 0,
+      "counted": 0
+    },
+    {
+      "what": "an older status only",
+      "given": {
+        "statuses": {
+          "total_count": 1,
+          "statuses": [
+            {
+              "context": "ci/old",
+              "state": "success"
+            }
+          ]
+        }
+      },
+      "outcome": "passed",
+      "passed": 1,
+      "counted": 1
+    },
+    {
+      "what": "an older status waits",
+      "given": {
+        "runs": [
+          {
+            "id": 1,
+            "name": "build",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "statuses": {
+          "total_count": 1,
+          "statuses": [
+            {
+              "context": "ci/old",
+              "state": "pending"
+            }
+          ]
+        }
+      },
+      "outcome": "running",
+      "passed": 1,
+      "counted": 2
+    },
+    {
+      "what": "an older status has an error",
+      "given": {
+        "runs": [
+          {
+            "id": 1,
+            "name": "build",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "statuses": {
+          "total_count": 1,
+          "statuses": [
+            {
+              "context": "ci/old",
+              "state": "error"
+            }
+          ]
+        }
+      },
+      "outcome": "failed",
+      "passed": 1,
+      "counted": 2
+    },
+    {
+      "what": "the newest run of a check counts",
+      "given": {
+        "runs": [
+          {
+            "id": 1,
+            "name": "test",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "id": 9,
+            "name": "test",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "outcome": "passed",
+      "passed": 1,
+      "counted": 1
+    },
+    {
+      "what": "the same name from two apps is two checks",
+      "given": {
+        "runs": [
+          {
+            "id": 1,
+            "name": "test",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 2,
+            "name": "test",
+            "app": "other-ci",
+            "status": "completed",
+            "conclusion": "failure"
+          }
+        ]
+      },
+      "outcome": "failed",
+      "passed": 1,
+      "counted": 2
+    },
+    {
+      "what": "an ignored failure",
+      "given": {
+        "runs": [
+          {
+            "id": 1,
+            "name": "build",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 2,
+            "name": "flaky",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "failure"
+          }
+        ],
+        "ignored": [
+          "flaky"
+        ]
+      },
+      "outcome": "passed",
+      "passed": 1,
+      "counted": 1
+    },
+    {
+      "what": "every check ignored",
+      "given": {
+        "runs": [
+          {
+            "id": 1,
+            "name": "build",
+            "app": "github-actions",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "ignored": [
+          "build"
+        ]
+      },
+      "outcome": "none",
+      "passed": 0,
+      "counted": 0
+    }
+  ]
+}
