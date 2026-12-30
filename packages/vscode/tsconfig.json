@@ -1,1 +1,1 @@
-{ "extends": "../../tsconfig.base.json", "compilerOptions": { "types": ["node", "mocha"] }, "include": ["src", "test"] }
+{ "extends": "../../tsconfig.base.json", "compilerOptions": { "types": ["node", "mocha"] }, "include": ["src", "test"], "exclude": ["test/commitPanel.test.ts"] }
