@@ -1,0 +1,579 @@
+{
+  "note": "Lines count from 1, columns from 0 in UTF-16 units. \"shows\" is what covers \"word\", \"marks\" and \"comment\" are the other two choices of kiwame.todoBadges.covers.",
+  "cases": [
+    {
+      "what": "a line comment in C#",
+      "language": "csharp",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "// TODO: read the folder",
+      "todos": [
+        {
+          "word": "TODO",
+          "line": 1,
+          "column": 3,
+          "shows": "TODO:",
+          "marks": "// TODO:",
+          "comment": "// TODO: read the folder"
+        }
+      ]
+    },
+    {
+      "what": "a doc comment",
+      "language": "csharp",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "/// TODO: describe it",
+      "todos": [
+        {
+          "word": "TODO",
+          "line": 1,
+          "column": 4,
+          "shows": "TODO:",
+          "marks": "/// TODO:",
+          "comment": "/// TODO: describe it"
+        }
+      ]
+    },
+    {
+      "what": "FIXME counts as FIX",
+      "language": "typescript",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "// FIXME later",
+      "todos": [
+        {
+          "word": "FIX",
+          "line": 1,
+          "column": 3,
+          "shows": "FIXME",
+          "marks": "// FIXME",
+          "comment": "// FIXME later"
+        }
+      ]
+    },
+    {
+      "what": "FIXME with an entry of its own",
+      "language": "typescript",
+      "words": {
+        "FIX": "blue",
+        "FIXME": "red"
+      },
+      "text": "// FIXME later",
+      "todos": [
+        {
+          "word": "FIXME",
+          "line": 1,
+          "column": 3,
+          "shows": "FIXME",
+          "marks": "// FIXME",
+          "comment": "// FIXME later"
+        }
+      ]
+    },
+    {
+      "what": "FIXME switched off by itself",
+      "language": "typescript",
+      "words": {
+        "FIX": "blue",
+        "FIXME": ""
+      },
+      "text": "// FIXME later",
+      "todos": []
+    },
+    {
+      "what": "small letters do not count",
+      "language": "typescript",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "// todo: later",
+      "todos": []
+    },
+    {
+      "what": "part of a longer word",
+      "language": "typescript",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "// TODOS and TODO_LIST and MYTODO",
+      "todos": []
+    },
+    {
+      "what": "a text, not a comment",
+      "language": "typescript",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "const a = \"// TODO: no\";",
+      "todos": []
+    },
+    {
+      "what": "an address in a text, then a comment",
+      "language": "typescript",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "const a = \"https://x.test\"; // TODO: yes",
+      "todos": [
+        {
+          "word": "TODO",
+          "line": 1,
+          "column": 31,
+          "shows": "TODO:",
+          "marks": "// TODO:",
+          "comment": "// TODO: yes"
+        }
+      ]
+    },
+    {
+      "what": "an address outside a text",
+      "language": "vue",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "<p>https://x.test TODO</p>",
+      "todos": []
+    },
+    {
+      "what": "a template text over two lines",
+      "language": "typescript",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "const a = `\n// TODO: no\n`; // FIX: yes",
+      "todos": [
+        {
+          "word": "FIX",
+          "line": 3,
+          "column": 6,
+          "shows": "FIX:",
+          "marks": "// FIX:",
+          "comment": "// FIX: yes"
+        }
+      ]
+    },
+    {
+      "what": "a block comment over three lines",
+      "language": "java",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "/*\n * TODO: one\n * FIX two\n */",
+      "todos": [
+        {
+          "word": "TODO",
+          "line": 2,
+          "column": 3,
+          "shows": "TODO:",
+          "marks": "TODO:",
+          "comment": "TODO: one"
+        },
+        {
+          "word": "FIX",
+          "line": 3,
+          "column": 3,
+          "shows": "FIX",
+          "marks": "FIX",
+          "comment": "FIX two"
+        }
+      ]
+    },
+    {
+      "what": "only the first word on a line",
+      "language": "go",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "// TODO: see FIX",
+      "todos": [
+        {
+          "word": "TODO",
+          "line": 1,
+          "column": 3,
+          "shows": "TODO:",
+          "marks": "// TODO:",
+          "comment": "// TODO: see FIX"
+        }
+      ]
+    },
+    {
+      "what": "a C# text with doubled quotes",
+      "language": "csharp",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "var p = @\"C:\\\"; // TODO: yes",
+      "todos": [
+        {
+          "word": "TODO",
+          "line": 1,
+          "column": 19,
+          "shows": "TODO:",
+          "marks": "// TODO:",
+          "comment": "// TODO: yes"
+        }
+      ]
+    },
+    {
+      "what": "a raw C# text",
+      "language": "csharp",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "var p = \"\"\"\n// TODO: no\n\"\"\"; // FIX: yes",
+      "todos": [
+        {
+          "word": "FIX",
+          "line": 3,
+          "column": 8,
+          "shows": "FIX:",
+          "marks": "// FIX:",
+          "comment": "// FIX: yes"
+        }
+      ]
+    },
+    {
+      "what": "an apostrophe left open",
+      "language": "typescriptreact",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "<p>don't</p>\n// TODO: yes",
+      "todos": [
+        {
+          "word": "TODO",
+          "line": 2,
+          "column": 3,
+          "shows": "TODO:",
+          "marks": "// TODO:",
+          "comment": "// TODO: yes"
+        }
+      ]
+    },
+    {
+      "what": "a Rust lifetime",
+      "language": "rust",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "fn f<'a>(x: &'a str) {} // TODO: yes",
+      "todos": [
+        {
+          "word": "TODO",
+          "line": 1,
+          "column": 27,
+          "shows": "TODO:",
+          "marks": "// TODO:",
+          "comment": "// TODO: yes"
+        }
+      ]
+    },
+    {
+      "what": "a quote as a Rust character",
+      "language": "rust",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "let q = '\"'; // TODO: yes",
+      "todos": [
+        {
+          "word": "TODO",
+          "line": 1,
+          "column": 16,
+          "shows": "TODO:",
+          "marks": "// TODO:",
+          "comment": "// TODO: yes"
+        }
+      ]
+    },
+    {
+      "what": "CSS has no line comments",
+      "language": "css",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "a{} // TODO no\n/* TODO yes */",
+      "todos": [
+        {
+          "word": "TODO",
+          "line": 2,
+          "column": 3,
+          "shows": "TODO",
+          "marks": "/* TODO",
+          "comment": "/* TODO yes"
+        }
+      ]
+    },
+    {
+      "what": "Python",
+      "language": "python",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "x = \"# TODO no\"  # TODO: yes",
+      "todos": [
+        {
+          "word": "TODO",
+          "line": 1,
+          "column": 19,
+          "shows": "TODO:",
+          "marks": "# TODO:",
+          "comment": "# TODO: yes"
+        }
+      ]
+    },
+    {
+      "what": "a Python doc text",
+      "language": "python",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "\"\"\"\nTODO: no\n\"\"\"\n#FIX yes",
+      "todos": [
+        {
+          "word": "FIX",
+          "line": 4,
+          "column": 1,
+          "shows": "FIX",
+          "marks": "#FIX",
+          "comment": "#FIX yes"
+        }
+      ]
+    },
+    {
+      "what": "a shell variable",
+      "language": "shellscript",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "echo ${a#TODO} $# # FIX: yes",
+      "todos": [
+        {
+          "word": "FIX",
+          "line": 1,
+          "column": 20,
+          "shows": "FIX:",
+          "marks": "# FIX:",
+          "comment": "# FIX: yes"
+        }
+      ]
+    },
+    {
+      "what": "YAML",
+      "language": "yaml",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "url: https://x.test/#TODO\nkey: 1 # TODO: yes",
+      "todos": [
+        {
+          "word": "TODO",
+          "line": 2,
+          "column": 9,
+          "shows": "TODO:",
+          "marks": "# TODO:",
+          "comment": "# TODO: yes"
+        }
+      ]
+    },
+    {
+      "what": "HTML",
+      "language": "html",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "<p>TODO no</p>\n<!-- TODO: yes -->",
+      "todos": [
+        {
+          "word": "TODO",
+          "line": 2,
+          "column": 5,
+          "shows": "TODO:",
+          "marks": "<!-- TODO:",
+          "comment": "<!-- TODO: yes"
+        }
+      ]
+    },
+    {
+      "what": "SQL",
+      "language": "sql",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "select '-- TODO no' -- TODO: yes",
+      "todos": [
+        {
+          "word": "TODO",
+          "line": 1,
+          "column": 23,
+          "shows": "TODO:",
+          "marks": "-- TODO:",
+          "comment": "-- TODO: yes"
+        }
+      ]
+    },
+    {
+      "what": "Lua",
+      "language": "lua",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "--[[\nTODO: one\n]]\n-- FIX: two",
+      "todos": [
+        {
+          "word": "TODO",
+          "line": 2,
+          "column": 0,
+          "shows": "TODO:",
+          "marks": "TODO:",
+          "comment": "TODO: one"
+        },
+        {
+          "word": "FIX",
+          "line": 4,
+          "column": 3,
+          "shows": "FIX:",
+          "marks": "-- FIX:",
+          "comment": "-- FIX: two"
+        }
+      ]
+    },
+    {
+      "what": "a word of your own",
+      "language": "typescript",
+      "words": {
+        "NOTE": "green"
+      },
+      "text": "// NOTE: here",
+      "todos": [
+        {
+          "word": "NOTE",
+          "line": 1,
+          "column": 3,
+          "shows": "NOTE:",
+          "marks": "// NOTE:",
+          "comment": "// NOTE: here"
+        }
+      ]
+    },
+    {
+      "what": "a word made of signs",
+      "language": "typescript",
+      "words": {
+        "???": "red"
+      },
+      "text": "// ??? why",
+      "todos": [
+        {
+          "word": "???",
+          "line": 1,
+          "column": 3,
+          "shows": "???",
+          "marks": "// ???",
+          "comment": "// ??? why"
+        }
+      ]
+    },
+    {
+      "what": "a word switched off with an empty color",
+      "language": "typescript",
+      "words": {
+        "TODO": "yellow",
+        "FIX": ""
+      },
+      "text": "// FIX: no",
+      "todos": []
+    },
+    {
+      "what": "no words at all",
+      "language": "typescript",
+      "words": {},
+      "text": "// TODO: no",
+      "todos": []
+    },
+    {
+      "what": "a file type we do not know",
+      "language": "plaintext",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "// TODO: no",
+      "todos": []
+    },
+    {
+      "what": "letters of two units before the word",
+      "language": "typescript",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "/* 😀 */ // TODO: yes",
+      "todos": [
+        {
+          "word": "TODO",
+          "line": 1,
+          "column": 12,
+          "shows": "TODO:",
+          "marks": "// TODO:",
+          "comment": "// TODO: yes"
+        }
+      ]
+    },
+    {
+      "what": "Windows line ends",
+      "language": "typescript",
+      "words": {
+        "TODO": "yellow",
+        "FIX": "blue"
+      },
+      "text": "// TODO: yes\r\n// FIX: yes\r\n",
+      "todos": [
+        {
+          "word": "TODO",
+          "line": 1,
+          "column": 3,
+          "shows": "TODO:",
+          "marks": "// TODO:",
+          "comment": "// TODO: yes"
+        },
+        {
+          "word": "FIX",
+          "line": 2,
+          "column": 3,
+          "shows": "FIX:",
+          "marks": "// FIX:",
+          "comment": "// FIX: yes"
+        }
+      ]
+    }
+  ]
+}

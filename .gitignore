@@ -1,0 +1,8 @@
+node_modules/
+dist/
+out/
+shots/
+.vscode-test/
+*.vsix
+packages/vscode/LICENSE
+packages/vscode/README.md
