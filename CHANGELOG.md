@@ -6,6 +6,7 @@ All packages share one version. Each change that raises it adds its lines under 
 
 - **Badges:** TODO and FIX in a comment are badges in the editor, in the colors of the Vaporsoft design system. They work in 35 kinds of files, with the seal off and without a sign-in.
 - **Settings:** six for the badges. Add words of your own, each with a color for its badge and one for its text. Every change shows at once.
+- **Icon:** 極, from the design system.
 
 ## 0.0.0-alpha
 

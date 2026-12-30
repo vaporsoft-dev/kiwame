@@ -6,6 +6,7 @@
   "private": true,
   "description": "A seal for your commits, and badges for TODO and FIX.",
   "license": "MIT",
+  "icon": "dist/icon.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/vaporsoft-dev/kiwame.git",
@@ -125,6 +126,7 @@
   "files": [
     "dist/extension.js",
     "dist/checker.js",
+    "dist/icon.png",
     "README.md",
     "LICENSE"
   ],
