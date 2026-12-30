@@ -1,6 +1,6 @@
 {
   "name": "kiwame-workspace",
-  "version": "0.0.0-alpha",
+  "version": "0.1.0-alpha",
   "private": true,
   "description": "Kiwame for VS Code: a seal for your commits, and badges for TODO and FIX.",
   "license": "MIT",
