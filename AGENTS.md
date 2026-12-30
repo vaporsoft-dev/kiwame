@@ -32,7 +32,7 @@
 - Every tag has one GitHub release with the tag as its title. It is a pre-release if the version has a label.
 - The owner decides when there is a release. Nobody tags without their word.
 - Push the tag with Git first, then make the release with `gh release create <tag> --verify-tag`. Never use `--no-verify` to get round a hook.
-- A published tag is never moved, renamed or deleted, and a release is never deleted.
+- A published tag is never moved, renamed or deleted, and a release is deleted only when the owner asks for it.
 
 ## Protection
 
@@ -49,9 +49,8 @@ The files do nothing by themselves. This turns them on and reads them back:
 
 ```sh
 gh api -X POST repos/vaporsoft-dev/kiwame/rulesets --input .github/rulesets/<file>
-gh api -X PUT  repos/vaporsoft-dev/kiwame/immutable-releases
 gh api repos/vaporsoft-dev/kiwame/rulesets --jq '.[] | [.id, .name, .enforcement] | @tsv'
 gh api repos/vaporsoft-dev/kiwame/immutable-releases --jq .enabled
 ```
 
-Immutable releases keep a published release's files and tag from being changed. An admin can still delete a release on GitHub, so that part is a rule for people. Never test the tag rules by pushing a tag, because one that gets through can't be deleted.
+Immutable releases stay off, so that a mistaken release can be fixed or removed quickly, and the last line prints `false`. The tag of a removed release stays. Never test the tag rules by pushing a tag, because one that gets through can't be deleted.
