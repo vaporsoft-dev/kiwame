@@ -14,7 +14,7 @@ const until = async (what: string, is: () => boolean) => {
 
 suite("modules", () => {
   test("the extension starts by itself", async () => {
-    const extension = extensions.getExtension("kiwame.kiwame");
+    const extension = extensions.getExtension("vaporsoft.kiwame");
     assert.ok(extension);
     await until("activation", () => extension.isActive);
     await shot("started");
