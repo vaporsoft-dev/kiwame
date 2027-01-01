@@ -2,7 +2,7 @@
   "name": "kiwame",
   "displayName": "Kiwame",
   "publisher": "vaporsoft",
-  "version": "0.1.0-alpha",
+  "version": "0.2.0-alpha",
   "private": true,
   "description": "A seal for your commits, and badges for TODO and FIX.",
   "license": "MIT",
@@ -31,7 +31,173 @@
     "virtualWorkspaces": false
   },
   "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "kiwame",
+          "title": "Kiwame",
+          "icon": "dist/tab.svg"
+        }
+      ]
+    },
+    "views": {
+      "kiwame": [
+        {
+          "id": "kiwame.commit",
+          "name": "Commit",
+          "type": "webview",
+          "icon": "dist/tab.svg"
+        },
+        {
+          "id": "kiwame.changes",
+          "name": "Changes",
+          "icon": "dist/tab.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "kiwame.stage",
+        "title": "Stage",
+        "category": "Kiwame",
+        "icon": "$(add)"
+      },
+      {
+        "command": "kiwame.unstage",
+        "title": "Unstage",
+        "category": "Kiwame",
+        "icon": "$(remove)"
+      },
+      {
+        "command": "kiwame.discard",
+        "title": "Discard",
+        "category": "Kiwame",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "kiwame.stageAll",
+        "title": "Stage all",
+        "category": "Kiwame",
+        "icon": "$(add)"
+      },
+      {
+        "command": "kiwame.unstageAll",
+        "title": "Unstage all",
+        "category": "Kiwame",
+        "icon": "$(remove)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "kiwame.stage",
+          "when": "false"
+        },
+        {
+          "command": "kiwame.unstage",
+          "when": "false"
+        },
+        {
+          "command": "kiwame.discard",
+          "when": "false"
+        },
+        {
+          "command": "kiwame.stageAll",
+          "when": "false"
+        },
+        {
+          "command": "kiwame.unstageAll",
+          "when": "false"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "kiwame.discard",
+          "when": "view == kiwame.changes && viewItem =~ /^(file|folder)\\.notStaged$/",
+          "group": "inline@1"
+        },
+        {
+          "command": "kiwame.stage",
+          "when": "view == kiwame.changes && viewItem =~ /^(file|folder)\\.(notStaged|conflicts)$/",
+          "group": "inline@2"
+        },
+        {
+          "command": "kiwame.unstage",
+          "when": "view == kiwame.changes && viewItem =~ /^(file|folder)\\.staged$/",
+          "group": "inline@2"
+        },
+        {
+          "command": "kiwame.stageAll",
+          "when": "view == kiwame.changes && viewItem =~ /^group\\.notStaged$/",
+          "group": "inline@1"
+        },
+        {
+          "command": "kiwame.unstageAll",
+          "when": "view == kiwame.changes && viewItem =~ /^group\\.staged$/",
+          "group": "inline@1"
+        },
+        {
+          "command": "kiwame.discard",
+          "when": "view == kiwame.changes && viewItem =~ /^(file|folder)\\.notStaged$/",
+          "group": "1_change@1"
+        },
+        {
+          "command": "kiwame.stage",
+          "when": "view == kiwame.changes && viewItem =~ /^(file|folder)\\.(notStaged|conflicts)$/",
+          "group": "1_change@2"
+        },
+        {
+          "command": "kiwame.unstage",
+          "when": "view == kiwame.changes && viewItem =~ /^(file|folder)\\.staged$/",
+          "group": "1_change@3"
+        },
+        {
+          "command": "kiwame.stageAll",
+          "when": "view == kiwame.changes && viewItem =~ /^group\\.notStaged$/",
+          "group": "1_change@4"
+        },
+        {
+          "command": "kiwame.unstageAll",
+          "when": "view == kiwame.changes && viewItem =~ /^group\\.staged$/",
+          "group": "1_change@5"
+        }
+      ]
+    },
     "configuration": [
+      {
+        "title": "Commit",
+        "order": 0,
+        "properties": {
+          "kiwame.commit.mainButton": {
+            "type": "string",
+            "default": "commit",
+            "enum": [
+              "commit",
+              "commitAndPush"
+            ],
+            "enumItemLabels": [
+              "Commit",
+              "Commit and push"
+            ],
+            "order": 1,
+            "markdownDescription": "What the large button does."
+          },
+          "kiwame.commit.whenNothingIsStaged": {
+            "type": "string",
+            "default": "all",
+            "enum": [
+              "all",
+              "ask"
+            ],
+            "enumItemLabels": [
+              "Commit all changes",
+              "Ask first"
+            ],
+            "order": 2,
+            "markdownDescription": "What a commit does when no file is staged."
+          }
+        }
+      },
       {
         "title": "To-do badges",
         "order": 1,
@@ -117,20 +283,38 @@
             "markdownDescription": "Shows a mark beside the scroll bar for each badge."
           }
         }
+      },
+      {
+        "title": "Changes",
+        "order": 4,
+        "properties": {
+          "kiwame.changes.view": {
+            "type": "string",
+            "default": "list",
+            "enum": [
+              "list",
+              "tree"
+            ],
+            "enumItemLabels": [
+              "List",
+              "Folders"
+            ],
+            "order": 1,
+            "markdownDescription": "How the changed files are listed."
+          }
+        }
       }
     ]
   },
   "files": [
-    "dist/extension.js",
-    "dist/checker.js",
-    "dist/icon.png",
+    "dist",
     "README.md",
     "LICENSE"
   ],
   "devDependencies": {
     "@types/mocha": "10.0.10",
     "@types/vscode": "1.100.0",
-    "@vaporsoft-dev/kiwame-checker": "0.1.0-alpha",
+    "@vaporsoft-dev/kiwame-checker": "0.2.0-alpha",
     "@vscode/test-electron": "4.0.0",
     "@vscode/vsce": "4.1.1",
     "mocha": "12.0.3",
