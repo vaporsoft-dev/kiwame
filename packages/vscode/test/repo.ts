@@ -1,14 +1,16 @@
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { extensions, Uri } from "vscode";
+import { dirname, join } from "node:path";
+import { commands, extensions, Uri, workspace } from "vscode";
 import type { GitExtension } from "../src/git.d.ts";
 
-/** A repo in a temporary folder, with a second one as its remote. */
+const inTheWorkspace = workspace.workspaceFolders?.[0]?.uri.fsPath ?? "";
+
+/** A repo in the open folder, because Git opens no other, with one outside of it as its remote. */
 export class TestRepo {
   readonly home = realpathSync.native(mkdtempSync(join(tmpdir(), "kiwame-")));
-  readonly root = join(this.home, "work");
+  readonly root = join(mkdtempSync(join(inTheWorkspace, "repo-")), "work");
   readonly remote = join(this.home, "remote.git");
 
   constructor() {
@@ -40,11 +42,14 @@ export class TestRepo {
     await (await git.activate()).getAPI(1).openRepository(Uri.file(this.root));
   }
 
-  remove(): void {
-    try {
-      rmSync(this.home, { recursive: true, force: true, maxRetries: 5 });
-    } catch {
-      // Windows holds a folder that VS Code still watches. The machine is thrown away afterwards.
+  async remove(): Promise<void> {
+    await commands.executeCommand("git.close", Uri.file(this.root));
+    for (const folder of [this.home, dirname(this.root)]) {
+      try {
+        rmSync(folder, { recursive: true, force: true, maxRetries: 5 });
+      } catch {
+        // Windows holds a folder that VS Code still watches. The machine is thrown away afterwards.
+      }
     }
   }
 }

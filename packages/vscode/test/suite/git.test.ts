@@ -19,11 +19,11 @@ suite("Git through VS Code", () => {
     git = new GitSource();
     git.start();
     await repo.open();
-    await until("the repo opens", () => git.view?.name === "work" && git.view.commit !== undefined);
+    await until("the repo opens", () => git.view?.root.fsPath === repo.file("").fsPath && git.view.commit !== undefined);
   });
-  suiteTeardown(() => {
+  suiteTeardown(async () => {
     git.dispose();
-    repo.remove();
+    await repo.remove();
   });
 
   test("a first push sets the branch to follow", async () => {

@@ -20,12 +20,12 @@ suite("the tab", () => {
     ({ tab } = await extension());
     repo = new TestRepo();
     await repo.open();
-    await until("the repo opens", () => tab.git.view?.name === "work" && tab.git.view.commit !== undefined);
+    await until("the repo opens", () => tab.git.view?.root.fsPath === repo.file("").fsPath && tab.git.view.commit !== undefined);
     await commands.executeCommand("workbench.view.extension.kiwame");
   });
   suiteTeardown(async () => {
     await commands.executeCommand("workbench.action.closeAllEditors");
-    repo.remove();
+    await repo.remove();
   });
   teardown(resetSettings);
 
