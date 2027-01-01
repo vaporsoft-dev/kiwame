@@ -8,7 +8,11 @@ import { shot } from "../shot.ts";
 suite("badges", () => {
   let kiwame: Exports;
   suiteSetup(async () => { kiwame = await extension(); });
-  teardown(resetSettings);
+  // A test that switched the badges off is over only once they are back.
+  teardown(async () => {
+    await resetSettings();
+    await until("the badges are on again", () => kiwame.running("badges") && kiwame.checkerRuns());
+  });
 
   const texts = ({ document }: TextEditor) => kiwame.badgesIn(document.uri).map((b) => document.getText(b.range));
   const shows = (editor: TextEditor, ...expected: string[]) =>
