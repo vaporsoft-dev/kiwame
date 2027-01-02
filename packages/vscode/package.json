@@ -2,10 +2,11 @@
   "name": "kiwame",
   "displayName": "Kiwame",
   "publisher": "vaporsoft",
-  "version": "0.0.0-alpha",
+  "version": "0.1.0-alpha",
   "private": true,
   "description": "A seal for your commits, and badges for TODO and FIX.",
   "license": "MIT",
+  "icon": "dist/icon.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/vaporsoft-dev/kiwame.git",
@@ -22,9 +23,6 @@
   "activationEvents": [
     "onStartupFinished"
   ],
-  "extensionDependencies": [
-    "vscode.git"
-  ],
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": "limited",
@@ -32,16 +30,107 @@
     },
     "virtualWorkspaces": false
   },
+  "contributes": {
+    "configuration": [
+      {
+        "title": "To-do badges",
+        "order": 1,
+        "properties": {
+          "kiwame.todoBadges.enabled": {
+            "type": "boolean",
+            "default": true,
+            "scope": "language-overridable",
+            "order": 1,
+            "markdownDescription": "Turns the words below into badges when they stand in a comment. Works with the seal off and without a sign-in."
+          },
+          "kiwame.todoBadges.words": {
+            "type": "object",
+            "default": {
+              "TODO": "yellow",
+              "FIX": "blue"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^\\s*$|^\\s*(yellow|blue|green|red|carmine|gray|ink|#[0-9a-fA-F]{6})\\s*(,\\s*(yellow|blue|green|red|carmine|gray|ink|#[0-9a-fA-F]{6})\\s*)?$",
+              "patternErrorMessage": "Write a color such as yellow or #6cb6ff. A second one after a comma is for the text."
+            },
+            "scope": "resource",
+            "order": 2,
+            "markdownDescription": "One line for each word: its badge color, and after a comma its text color. Without a second color the text follows the badge. Use yellow, blue, green, red, carmine, gray, ink or a code such as #6cb6ff. The Checks panel and the seal use the same words."
+          },
+          "kiwame.todoBadges.look": {
+            "type": "string",
+            "default": "outlined",
+            "enum": [
+              "outlined",
+              "outline",
+              "filled",
+              "text"
+            ],
+            "enumItemLabels": [
+              "Outline and soft inside",
+              "Outline only",
+              "Filled",
+              "Colored text only"
+            ],
+            "scope": "language-overridable",
+            "order": 3,
+            "markdownDescription": "How a badge is drawn."
+          },
+          "kiwame.todoBadges.corners": {
+            "type": "string",
+            "default": "square",
+            "enum": [
+              "square",
+              "soft"
+            ],
+            "enumItemLabels": [
+              "Square",
+              "Slightly softer"
+            ],
+            "scope": "language-overridable",
+            "order": 4,
+            "markdownDescription": "Square is the design system’s own corner."
+          },
+          "kiwame.todoBadges.covers": {
+            "type": "string",
+            "default": "word",
+            "enum": [
+              "word",
+              "marks",
+              "comment"
+            ],
+            "enumItemLabels": [
+              "The word",
+              "The word and the slashes",
+              "The whole comment"
+            ],
+            "scope": "language-overridable",
+            "order": 5,
+            "markdownDescription": "How much of the comment is in the badge."
+          },
+          "kiwame.todoBadges.scrollBarMarks": {
+            "type": "boolean",
+            "default": true,
+            "scope": "language-overridable",
+            "order": 6,
+            "markdownDescription": "Shows a mark beside the scroll bar for each badge."
+          }
+        }
+      }
+    ]
+  },
   "files": [
     "dist/extension.js",
     "dist/checker.js",
+    "dist/icon.png",
     "README.md",
     "LICENSE"
   ],
   "devDependencies": {
     "@types/mocha": "10.0.10",
     "@types/vscode": "1.100.0",
-    "@vaporsoft-dev/kiwame-checker": "0.0.0-alpha",
+    "@vaporsoft-dev/kiwame-checker": "0.1.0-alpha",
     "@vscode/test-electron": "4.0.0",
     "@vscode/vsce": "4.1.1",
     "mocha": "12.0.3",

@@ -1,0 +1,14 @@
+{
+  "name": "vaporsoft-themes-for-tests",
+  "publisher": "vaporsoft",
+  "version": "1.1.0",
+  "description": "Two of the Vaporsoft themes 1.1.0 (vaporsoft-dev/vaporsoft-themes, MIT), for the pictures that the tests take.",
+  "license": "MIT",
+  "engines": { "vscode": "^1.100.0" },
+  "contributes": {
+    "themes": [
+      { "label": "Vaporsoft Dark", "uiTheme": "vs-dark", "path": "./vaporsoft-dark.json" },
+      { "label": "Vaporsoft Light", "uiTheme": "vs", "path": "./vaporsoft-light.json" }
+    ]
+  }
+}

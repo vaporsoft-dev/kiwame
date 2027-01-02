@@ -9,7 +9,7 @@ const home = mkdtempSync(join(tmpdir(), "vs-")); // short, because a socket's pa
 try {
   await runTests({
     version: process.env.VSCODE_VERSION ?? "stable",
-    extensionDevelopmentPath: here,
+    extensionDevelopmentPath: [here, join(here, "test/themes")],
     extensionTestsPath: join(here, "out/suite/index.js"),
     extensionTestsEnv: { SHOTS: join(here, "../../shots") },
     launchArgs: [join(here, "test/folder"), "--user-data-dir", join(home, "data"), "--extensions-dir", join(home, "extensions"),

@@ -570,7 +570,7 @@ Only the names of the owner and repo and the commit's id go to GitHub. No code, 
 
 Badges use `createTextEditorDecorationType` with `border`, `backgroundColor`, `color`, `borderRadius`, `fontWeight`, `overviewRulerColor`, and its `light` and `dark` versions. One type per word.
 
-Get the Git functions through `vscode.extensions.getExtension('vscode.git')` and `getAPI(1)`, and list `vscode.git` in `extensionDependencies`. If Git is switched off in VS Code, the tab says so and offers the setting.
+Get the Git functions through `vscode.extensions.getExtension('vscode.git')` and `getAPI(1)`. Don't list `vscode.git` in `extensionDependencies`: VS Code switches Git off in a folder that isn't trusted, and would switch the whole extension off with it, the badges too. If Git is switched off in VS Code, the tab says so and offers the setting.
 
 ### Limits to design around
 

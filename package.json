@@ -1,6 +1,6 @@
 {
   "name": "kiwame-workspace",
-  "version": "0.0.0-alpha",
+  "version": "0.1.0-alpha",
   "private": true,
   "description": "Kiwame for VS Code: a seal for your commits, and badges for TODO and FIX.",
   "license": "MIT",
@@ -11,14 +11,16 @@
     "node": ">=24.5"
   },
   "scripts": {
-    "check": "node scripts/version.js && node scripts/imports.mjs && tsc -p packages/checker && tsc -p packages/vscode",
+    "check": "node scripts/version.js && node scripts/imports.mjs && node scripts/palette.mjs --check && tsc -p packages/checker && tsc -p packages/vscode",
     "test": "vitest run",
     "build": "node scripts/build.mjs",
+    "palette": "node scripts/palette.mjs",
     "test:vscode": "node scripts/build.mjs --tests && node packages/vscode/test/run.ts",
     "pack": "node scripts/build.mjs && cd packages/vscode && vsce package --no-dependencies --out ../../kiwame.vsix"
   },
   "devDependencies": {
     "@types/node": "22.20.8",
+    "@vaporsoft-dev/design-system": "0.13.0-alpha",
     "esbuild": "0.28.2",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
